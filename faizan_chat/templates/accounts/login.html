@@ -1,8 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container">
+<div class="container my-4">
     <h1>Login Form</h1>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-danger" role="alert">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
     <form method='post'>
         {% csrf_token %}
         <div class="mb-3">
@@ -14,6 +19,7 @@
          <input type="password" class="form-control" name="password" id="exampleInputPassword1">
         </div>
          <button type="submit" class="btn btn-primary">Submit</button>
-</form>
+    </form>
+    <a href="{% url "register" %}">Register Here</a>
 </div>
 {% endblock %}
