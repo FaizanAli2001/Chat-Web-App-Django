@@ -14,11 +14,10 @@ def user_login(request):
     if request.method == 'POST':
         username = request.POST.get('username', '').strip()
         password = request.POST.get('password', '')
-        user = authenticate(request, username=username, password=password)
+        user = authenticate(request, username = username, password = password)
         if user:
             login(request, user)
             return redirect('home')
-
     return render(request, 'accounts/login.html')
 
 def register(request):
@@ -36,3 +35,9 @@ def register(request):
 def user_logout(request):
     logout(request)
     return redirect('home')
+
+def searched(request):
+    query = request.GET.get('query')
+    users = User.objects.filter(username__icontains=query)
+    return render(request, "accounts/accounts.html", {"users": users})
+
