@@ -5,7 +5,7 @@
     <h3 style="color:black;">Chat with {{ r.username }}</h3>
     <div id="chatBox" class="chat-messages border p-3" style="height : 400px; overflow-y: scroll;">
         {% for message in messages %}
-        <h1>{{message}}</h1>
+        <h1>{{message.content}}</h1>
         {% endfor %}
     </div>
 </div>
